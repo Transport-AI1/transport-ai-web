@@ -4,6 +4,7 @@ import Script from "next/script";
 import "./globals.css";
 import CookieConsent from "./components/cookie-consent";
 import WelcomeScreen from "./components/welcome-screen";
+import MotionEffects from "./components/motion-effects";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.transportai.es"),
@@ -85,6 +86,7 @@ export default function RootLayout({
           `}
         </Script>
         <CookieConsent />
+        <MotionEffects />
       </body>
     </html>
   );
