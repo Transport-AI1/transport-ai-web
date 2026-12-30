@@ -5,7 +5,11 @@ export const alt = "Transport AI — Inteligencia artificial y automatización p
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
-export default function Image() {
+export default async function Image() {
+  const bytes = new Uint8Array(await (await fetch(new URL("./logo-og.png", import.meta.url))).arrayBuffer());
+  let texto = "";
+  for (let i = 0; i < bytes.length; i += 8192) texto += String.fromCharCode(...bytes.subarray(i, i + 8192));
+  const logo = `data:image/png;base64,${btoa(texto)}`;
   return new ImageResponse(
     (
       <div
@@ -16,20 +20,20 @@ export default function Image() {
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "72px",
-          background: "linear-gradient(135deg, #07111f 0%, #0b1d3a 55%, #102d55 100%)",
+          background: "linear-gradient(135deg, #05163a 0%, #0b2453 100%)",
           color: "white",
           fontFamily: "Arial",
         }}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: 18 }}>
-          <div style={{ width: 58, height: 58, borderRadius: 16, background: "linear-gradient(135deg,#2563eb,#06b6d4)", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 30, fontWeight: 800 }}>T</div>
-          <div style={{ fontSize: 28, fontWeight: 700, letterSpacing: 2 }}>TRANSPORT AI</div>
+        <div style={{ display: "flex" }}>
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src={logo} alt="" width={440} height={132} style={{ borderRadius: 16 }} />
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 22, maxWidth: 980 }}>
-          <div style={{ fontSize: 64, lineHeight: 1.08, fontWeight: 800 }}>Inteligencia artificial<br/>y automatización empresarial</div>
-          <div style={{ fontSize: 29, color: "#bfdbfe" }}>Web · Agentes IA · Voz · Integraciones · Software a medida</div>
+          <div style={{ display: "flex", flexDirection: "column", fontSize: 68, lineHeight: 1.08, fontWeight: 800 }}><span>Webs y asistentes de IA</span><span>para tu negocio</span></div>
+          <div style={{ fontSize: 29, color: "#a5c9e6" }}>Web · Agentes IA · Voz · Integraciones · Software a medida</div>
         </div>
-        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 22, color: "#cbd5e1" }}>
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 22, color: "#cbd6e6" }}>
           <span>Soluciones tecnológicas para empresas</span><span>www.transportai.es</span>
         </div>
       </div>
