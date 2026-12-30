@@ -2,74 +2,59 @@
 
 import { useEffect, useState } from "react";
 
+const CLAVE = "transport-ai-welcomed";
+
+// Bienvenida: llega el camión, deja el nombre a su paso y el telón descubre la web.
 export default function WelcomeScreen() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     try {
-      if (window.sessionStorage.getItem("transport-ai-welcomed") === "1") {
+      if (window.sessionStorage.getItem(CLAVE) === "1") {
         setVisible(false);
         return;
       }
     } catch {
-      // If storage is unavailable, still show the welcome screen once per mount.
+      // Sin almacenamiento se muestra una vez por visita.
     }
-
-    const timer = window.setTimeout(() => {
+    const cierra = () => {
       setVisible(false);
       try {
-        window.sessionStorage.setItem("transport-ai-welcomed", "1");
+        window.sessionStorage.setItem(CLAVE, "1");
       } catch {
-        // The experience still works without storage.
+        // La web funciona igual.
       }
-    }, 3000);
-
-    return () => window.clearTimeout(timer);
+    };
+    const t = window.setTimeout(cierra, 2700);
+    window.addEventListener("keydown", cierra, { once: true });
+    return () => {
+      window.clearTimeout(t);
+      window.removeEventListener("keydown", cierra);
+    };
   }, []);
 
   if (!visible) return null;
 
+  /* eslint-disable @next/next/no-img-element */
   return (
-    <div
-      role="status"
-      aria-label="Bienvenido a Transport AI"
-      className="welcome-screen fixed inset-0 z-[100] flex min-h-screen items-center justify-center overflow-hidden bg-[#071225] text-white"
-    >
-      <div className="welcome-orbit pointer-events-none absolute h-[min(78vw,620px)] w-[min(78vw,620px)] rounded-full border border-cyan-300/10" />
-      <div className="welcome-content relative flex w-full max-w-4xl flex-col items-center px-6 text-center">
-        <div className="welcome-brand-shell flex items-center justify-center rounded-2xl border border-cyan-300/20 bg-white/[0.04] px-7 py-6 shadow-[0_22px_90px_rgba(0,190,235,.16)] sm:rounded-3xl sm:px-12 sm:py-9">
-          <div className="welcome-wordmark whitespace-nowrap text-4xl font-black tracking-[-0.07em] sm:text-6xl md:text-7xl">
-            <span className="text-white">TRANSPORT</span>
-            <span className="ml-2 text-cyan-300">AI</span>
-          </div>
+    <div role="status" aria-label="Bienvenido a Transport AI" onClick={() => setVisible(false)} className="bienvenida fixed inset-0 z-[99999] grid place-items-center overflow-hidden bg-white px-8">
+      <div className="w-full max-w-[640px]">
+        <div className="flex items-center gap-[3%]">
+          <img src="/marca/camion.webp" alt="" width={359} height={180} className="camion h-auto w-[45%]" />
+          <img src="/marca/nombre.webp" alt="Transport-AI" width={538} height={70} className="nombre h-auto w-[52%]" />
         </div>
-        <h1 className="mt-8 text-3xl font-semibold tracking-tight sm:text-4xl">
-          Bienvenido
-        </h1>
-        <p className="mt-3 text-sm tracking-wide text-blue-100/70 sm:text-base">
-          Tecnología · Inteligencia artificial · Automatización
-        </p>
-        <div className="mt-9 h-1 w-40 overflow-hidden rounded-full bg-white/15">
-          <div className="welcome-progress h-full rounded-full bg-cyan-300" />
-        </div>
+        <p className="saludo mt-9 text-center text-lg font-medium tracking-tight text-slate-600 sm:text-xl">Bienvenido</p>
       </div>
       <style jsx>{`
-        .welcome-content { animation: welcome-in 650ms cubic-bezier(.2,.8,.2,1) both; }
-        .welcome-brand-shell { animation: logo-float 2.4s ease-in-out infinite, logo-glow 2s ease-in-out infinite; }
-        .welcome-wordmark { animation: logo-reveal 1.1s cubic-bezier(.2,.8,.2,1) both; }
-        .welcome-orbit { animation: orbit-pulse 3s ease-in-out infinite; }
-        .welcome-progress { transform-origin: left; animation: welcome-load 3s linear both; }
-        .welcome-screen { animation: welcome-out 450ms ease 2.55s both; }
-        @keyframes welcome-in { from { opacity: 0; transform: translateY(12px) scale(.97); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        @keyframes logo-float { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-7px) scale(1.012); } }
-        @keyframes logo-glow { 0%,100% { box-shadow: 0 18px 65px rgba(0,190,235,.10); } 50% { box-shadow: 0 24px 95px rgba(0,190,235,.28); } }
-        @keyframes logo-reveal { from { opacity: 0; transform: scale(.94); filter: blur(5px); } to { opacity: 1; transform: scale(1); filter: blur(0); } }
-        @keyframes orbit-pulse { 0%,100% { opacity: .25; transform: scale(.94); } 50% { opacity: .8; transform: scale(1.04); } }
-        @keyframes welcome-load { from { transform: scaleX(0); } to { transform: scaleX(1); } }
-        @keyframes welcome-out { to { opacity: 0; visibility: hidden; pointer-events: none; } }
-        @media (prefers-reduced-motion: reduce) {
-          .welcome-content, .welcome-brand-shell, .welcome-wordmark, .welcome-orbit, .welcome-progress, .welcome-screen { animation-duration: 1ms; animation-delay: 0ms; }
-        }
+        .bienvenida { animation: telon-sube 0.75s cubic-bezier(0.76, 0, 0.24, 1) 1.9s both; }
+        .camion { animation: llega 1.05s cubic-bezier(0.16, 1, 0.3, 1) both; }
+        .nombre { animation: descubre 0.8s cubic-bezier(0.65, 0, 0.35, 1) 0.45s both; }
+        .saludo { animation: asoma 0.6s cubic-bezier(0.16, 1, 0.3, 1) 1s both; }
+        @keyframes llega { from { transform: translateX(-75vw); } }
+        @keyframes descubre { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+        @keyframes asoma { from { opacity: 0; transform: translateY(14px); } }
+        @keyframes telon-sube { to { transform: translateY(-100%); visibility: hidden; } }
+        @media (prefers-reduced-motion: reduce) { .bienvenida, .camion, .nombre, .saludo { animation-delay: 0ms; } }
       `}</style>
     </div>
   );

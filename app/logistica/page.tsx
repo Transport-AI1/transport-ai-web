@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import Link from "next/link";
+import { Logo } from "../components/site-shell";
 import {
   ArrowRight, AudioLines, Bot, Check, ChevronRight, CircleAlert, Clock3,
   ClipboardCheck, Headset, MapPin, MessageSquareText, Navigation, Package,
@@ -24,8 +25,8 @@ const email = "contacto@transportai.es";
 
 function Brand() {
   return <Link href="/" className="flex items-center gap-2.5" aria-label="Transport AI Logística, inicio">
-    <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-blue-500 text-white shadow-lg shadow-blue-500/25 sm:h-10 sm:w-10"><Truck size={22} /></span>
-    <span className="leading-tight"><span className="block text-sm font-semibold tracking-tight text-white sm:text-base">Transport AI</span><span className="hidden text-[10px] font-semibold uppercase tracking-[0.22em] text-blue-300 min-[380px]:block">Logística inteligente</span></span>
+    <span className="flex items-center gap-2 rounded-lg bg-white px-2.5 py-1.5"><Logo /></span>
+    <span className="hidden text-sm font-semibold text-blue-200 xl:block">Logística</span>
   </Link>;
 }
 function Eyebrow({ children }: { children: ReactNode }) {

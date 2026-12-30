@@ -46,7 +46,7 @@ export default function MotionEffects() {
         // Si un contenedor ya se anima, sus hijos se mueven con él.
         if (el.parentElement?.closest("[data-reveal]")) return;
         // Fuera: cabecera, pie, diálogos y el carrusel animado de demos.
-        if (el.closest("header, footer, nav, [role='dialog'], [class*='marquee']")) return;
+        if (el.closest("header, footer, nav, [role='dialog'], [class*='muro'], [class*='telon'], [data-fijo]")) return;
 
         el.dataset.reveal = "";
         // Escalonado entre hermanos (tarjetas en rejilla, listas...).
