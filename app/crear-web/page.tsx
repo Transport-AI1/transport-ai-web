@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { SiteShell } from "../components/site-shell";
+import { PrecioWeb } from "../components/oferta-web";
 import { WebVideo } from "../components/web-video";
 
 export const metadata: Metadata = {
-  title: "Creación de páginas web | Muy pronto",
-  description: "Habla con un asistente, cuéntale cómo es tu negocio y mira cómo se crea tu web. Muy pronto en Transport AI.",
+  title: "Crea tu página web hablando",
+  description: "Habla con un asistente, cuéntale cómo es tu negocio y mira cómo se crea tu web. Un solo pago, con dirección de internet incluida.",
   alternates: { canonical: "/crear-web" },
 };
 
@@ -20,11 +21,11 @@ export default function CrearWebPage() {
     <SiteShell>
       <section className="bg-blue-950 text-white">
         <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-24">
-          <p className="text-[15px] font-semibold text-blue-400">Muy pronto</p>
-          <h1 className="mt-3 max-w-3xl text-[2.75rem] font-medium leading-[1] sm:text-[4.5rem]">Cuéntalo y mira cómo se hace tu web</h1>
-          <p className="mt-5 max-w-2xl text-lg leading-8 text-blue-200">Estamos terminando este servicio y todavía no se puede contratar por internet. Escríbenos y te avisamos cuando abra.</p>
+          <h1 className="max-w-3xl text-[2.75rem] font-medium leading-[1] sm:text-[4.5rem]">Cuéntalo y mira cómo se hace tu web</h1>
+          <p className="mt-5 max-w-2xl text-lg leading-8 text-blue-200">Pagas una vez, hablas con el asistente y tu web aparece al lado. La dirección de internet y 12 meses de alojamiento van incluidos.</p>
+          <p className="mt-8 text-5xl font-semibold tracking-tight"><PrecioWeb claro /></p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Link href="/contacto" className="inline-flex min-h-12 items-center rounded-full bg-white px-6 font-semibold text-blue-950">Avísame cuando abra</Link>
+            <a href="https://crear-web.transportai.workers.dev/" className="inline-flex min-h-12 items-center rounded-full bg-white px-6 font-semibold text-blue-950">Crear mi web</a>
             <Link href="/demostraciones" className="inline-flex min-h-12 items-center rounded-full border border-white/40 px-6 font-semibold">Ver ejemplos</Link>
           </div>
           <div className="mt-12"><WebVideo /></div>
