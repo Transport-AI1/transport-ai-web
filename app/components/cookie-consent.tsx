@@ -54,7 +54,7 @@ export default function CookieConsent() {
         <div
           role="dialog"
           aria-label="Aviso de cookies"
-          className="fixed bottom-4 left-4 right-4 z-50 max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700 shadow-2xl sm:right-auto"
+          className="fixed bottom-24 left-4 right-4 z-50 sm:bottom-4 max-w-md rounded-2xl border border-slate-200 bg-white p-5 text-sm text-slate-700 shadow-2xl sm:right-auto"
         >
           <p className="leading-6">
             Usamos cookies de medición y publicidad (Google) solo si las
