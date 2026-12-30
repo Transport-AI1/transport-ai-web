@@ -1,10 +1,13 @@
 
 import type { Metadata } from "next";
 import Script from "next/script";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 import CookieConsent from "./components/cookie-consent";
 import WelcomeScreen from "./components/welcome-screen";
 import MotionEffects from "./components/motion-effects";
+
+const letra = Instrument_Sans({ subsets: ["latin"], variable: "--letra" });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.transportai.es"),
@@ -57,7 +60,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="es">
+    <html lang="es" className={letra.variable}>
       <body>
         <WelcomeScreen />
         {children}
