@@ -3,6 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Bot, Code2, Database, Globe, Mail, PhoneCall, Workflow } from "lucide-react";
 import { DemoExplorer } from "./components/demo-explorer";
 import { SiteShell } from "./components/site-shell";
+import { PrecioWeb } from "./components/oferta-web";
 import { WebVideo } from "./components/web-video";
 import { demos, elige } from "../lib/demos";
 
@@ -101,8 +102,8 @@ export default function HomePage() {
       <section className="bg-blue-950 text-white">
         <div className={`${ancho} py-20 sm:py-32`}>
           <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)] lg:items-end">
-            <h2 className={titulo}>Muy pronto: cuéntalo y mira cómo se hace tu web</h2>
-            <p className="text-lg leading-8 text-blue-200">Hablas con un asistente, le dices cómo es tu negocio y la web aparece al lado. Si algo no te gusta, lo pides y lo cambia. <Link href="/crear-web" className="font-semibold text-white underline underline-offset-4">Así funcionará</Link></p>
+            <h2 className={titulo}>Cuéntalo y mira cómo se hace tu web</h2>
+            <p className="text-lg leading-8 text-blue-200">Hablas con un asistente, le dices cómo es tu negocio y la web aparece al lado. Si algo no te gusta, lo pides y lo cambia. <Link href="/crear-web" className="font-semibold text-white underline underline-offset-4">Crear mi web</Link></p>
           </div>
           <div className="mt-10"><WebVideo /></div>
         </div>
@@ -142,9 +143,9 @@ export default function HomePage() {
           {precios.map((o) => (
             <Link key={o.t} href={o.t === "Web profesional" ? "/crear-web" : `/contacto?proyecto=${encodeURIComponent(o.t)}`} className="group flex flex-col bg-white p-7 hover:bg-blue-50">
               <span className="font-semibold text-slate-950">{o.t}</span>
-              <span className="mt-4 block text-3xl font-semibold tracking-tight text-slate-950">{o.p}</span>
+              <span className="mt-4 block text-3xl font-semibold tracking-tight text-slate-950">{o.t === "Web profesional" ? <PrecioWeb /> : o.p}</span>
               <span className="mt-4 block flex-1 leading-7 text-slate-600">{o.x}</span>
-              <span className="mt-6 inline-flex items-center gap-2 font-semibold text-blue-700">{o.t === "Web profesional" ? "Muy pronto" : "Consultar"} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
+              <span className="mt-6 inline-flex items-center gap-2 font-semibold text-blue-700">{o.t === "Web profesional" ? "Crear mi web" : "Consultar"} <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" /></span>
             </Link>
           ))}
         </div>
