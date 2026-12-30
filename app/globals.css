@@ -284,3 +284,19 @@ summary::-webkit-details-marker {
     animation: none;
   }
 }
+
+/* Contador de la oferta: el camión avanza por la carretera según pasan los días */
+.cn{background:#fff;color:#0b1b3f;border-radius:20px;padding:1.4rem 1.5rem 1.2rem;width:100%;max-width:34rem;text-align:left}
+.cn-t{display:block;font-weight:650;font-size:1.1rem;letter-spacing:-.01em}
+.cn-n{display:grid;grid-template-columns:repeat(4,1fr);margin-top:1rem}
+.cn-n span{display:block;font-size:.85rem;color:#526077}.cn-n span+span{border-left:1px solid #dbe2ec;padding-left:clamp(.6rem,2vw,1.1rem)}
+.cn-n b{display:block;font-size:clamp(2rem,8vw,2.9rem);font-weight:600;line-height:1;letter-spacing:-.04em;color:#05163a;font-variant-numeric:tabular-nums;margin-bottom:.3rem}
+.cn-r{position:relative;height:88px;margin-top:.7rem;overflow:hidden;border-radius:0 0 10px 10px}
+.cn-r::after{content:"";position:absolute;inset:auto 0 0;height:16px;border-radius:8px;background:linear-gradient(90deg,#fff 55%,transparent 0) 0 50%/34px 2px repeat-x #0b1b3f;animation:cn-via 1.6s linear infinite}
+.cn-r>*{position:absolute;bottom:14px}.cn-r .cn-a{height:46px;width:auto;color:#c9d8ee}.cn-r .cn-g{right:6px;height:44px;width:44px}
+.cn-c{left:calc((100% - 182px)*var(--p,0));width:126px;height:auto;max-width:none;z-index:1;bottom:9px!important}
+.cn-p{display:block;font-size:.9rem;color:#526077;margin-top:.8rem}
+@keyframes cn-via{to{background-position:-34px 50%}}
+@media(prefers-reduced-motion:reduce){.cn-r::after{animation:none}}
+
+html, body { overflow-x: clip; }
