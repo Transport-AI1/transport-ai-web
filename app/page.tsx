@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowRight, Bot, Code2, Database, Globe, Mail, PhoneCall, Workflow } from "lucide-react";
 import { DemoExplorer } from "./components/demo-explorer";
 import { SiteShell } from "./components/site-shell";
-import { PrecioWeb } from "./components/oferta-web";
+import { ContadorNavidad, PrecioWeb } from "./components/oferta-web";
 import { WebVideo } from "./components/web-video";
 import { demos, elige } from "../lib/demos";
 
@@ -105,7 +105,7 @@ export default function HomePage() {
             <h2 className={titulo}>Cuéntalo y mira cómo se hace tu web</h2>
             <p className="text-lg leading-8 text-blue-200">Hablas con un asistente, le dices cómo es tu negocio y la web aparece al lado. Si algo no te gusta, lo pides y lo cambia. <Link href="/crear-web" className="font-semibold text-white underline underline-offset-4">Crear mi web</Link></p>
           </div>
-          <div className="mt-10"><WebVideo /></div>
+          <div className="mt-10 grid grid-cols-[minmax(0,1fr)] items-center gap-8 lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)]"><WebVideo /><ContadorNavidad /></div>
         </div>
       </section>
 
